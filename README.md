@@ -1,91 +1,40 @@
-# Angular and Spring Boot App
-https://tags-taupe.vercel.app/
-https://tags-priv.onrender.com
-This repository contains a basic Angular frontend application and a Spring Boot backend application.
+# Tags — Angular and Spring Boot
 
-## Prerequisites
+A full-stack learning application with a TypeScript frontend and Java backend.
 
-Before running the application, ensure you have the following installed:
+## Architecture
 
-- Node.js and npm (for Angular)
-- Java Development Kit (JDK) and Maven (for Spring Boot)
+- `app-front/` — Angular 17.2 frontend
+- `backend/` — Java 17, Spring Boot 3.2.3 backend
+- `mysql/` — database-related project files
 
-### Installing Node.js and npm
+The backend dependencies include Spring MVC, JPA, MySQL, Spring Security, JWT, validation and OpenAPI.
 
-1. Update your package index:
+## Local development
 
-    ```bash
-    sudo apt update
-    ```
+Install Java 17, Maven and Node.js/npm. Provision a local MySQL database and review the backend configuration. Supply secrets through local environment-specific settings rather than committing them.
 
-2. Install Node.js and npm:
+Backend:
 
-    ```bash
-    sudo apt install nodejs npm
-    ```
-
-### Installing Java Development Kit (JDK) and Maven
-
-1. Install OpenJDK:
-
-    ```bash
-    sudo apt install default-jdk
-    ```
-
-2. Install Maven:
-
-    ```bash
-    sudo apt install maven
-    ```
-
-## Installation
-
-### Angular Frontend
-
-1. Navigate to the `frontend` directory:
-
-    ```bash
-    cd frontend
-    ```
-
-2. Install dependencies:
-
-    ```bash
-    npm install
-    ```
-
-### Spring Boot Backend
-
-1. Navigate to the `backend` directory:
-
-    ```bash
     cd backend
-    ```
+    ./mvnw spring-boot:run
 
-2. Build the project:
+Frontend, in a separate terminal:
 
-    ```bash
-    mvn clean install
-    ```
+    cd app-front
+    npm ci
+    npm start
 
-## Running the Application
+Review the frontend API base URL and backend server port for your environment.
 
-1. Start the Spring Boot backend server:
+## Build and test
 
-    ```bash
-    java -jar backend/target/<name_of_your_jar_file>.jar
-    ```
+- Backend: `./mvnw test` from `backend/`.
+- Frontend: `npm run build` and `npm test` from `app-front/`.
 
-2. Start the Angular frontend:
+## Existing deployments
 
-    ```bash
-    ng serve
-    ```
+- [Frontend](https://tags-taupe.vercel.app/)
+- [Backend](https://tags-priv.onrender.com)
 
-3. Open your browser and navigate to `http://localhost:4200` to view the application.
-
-## Additional Information
-
-- The Angular frontend communicates with the Spring Boot backend through REST APIs.
-- Default port for the backend is `8080` and for the frontend is `4200`.
-
+Deployment availability and local runtime have not been revalidated.
